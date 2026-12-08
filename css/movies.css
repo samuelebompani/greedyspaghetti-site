@@ -30,11 +30,11 @@
 .movie-video {
     width: 70%;
     height: auto;
-    background-color: black;
+    background-color: var(--black);
 }
 
 .movie-video-container {
-    background-color: black;
+    background-color: var(--black);
     width: 100%;
     place-content: center;
     display: flex;

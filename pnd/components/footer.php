@@ -1,3 +1,3 @@
 <div class="footer">
-    Copyright (c) 2025 Greedy Spaghetti
+    Copyright (c) 2027 Greedy Spaghetti
 </div>

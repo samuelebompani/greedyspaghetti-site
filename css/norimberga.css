@@ -42,7 +42,7 @@
     font-weight: 600;
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 767px) {
     .word-nor-box {
         font-size: x-large;
     }

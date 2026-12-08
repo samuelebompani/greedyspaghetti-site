@@ -1,29 +1,28 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
     <head>
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/header.css"> 
-        <link rel="stylesheet" href="../css/footer.css">
+        <?php include "../components/imports.php"; ?>
         <link rel="stylesheet" href="../css/recipes.css">
-        <?php include "../components/imports.php";
+        <?php
         $file = file_get_contents("./utils/credentials.txt");
-        $secrets = explode("\n", $file);
-        $server = $secrets[0];
+        $secrets = array_map('trim', explode("\n", $file));
+        $server = $secrets[0] === 'localhost' ? '127.0.0.1' : $secrets[0];
         $db = $secrets[1];
         $user = $secrets[2];
         $pass = $secrets[3];
         
         // Create connection
-        $mysqli = new mysqli($server, $user, $pass, $db);
+        $mysqli = @new mysqli($server, $user, $pass, $db);
 
         // Check connection
         if ($mysqli->connect_errno) {
-            printf("Connect failed: %s\n", $mysqli->connect_error);
+            printf("Recipes are temporarily unavailable because the database connection could not be established.");
             exit();
         }
         $mysqli->set_charset("utf8");
         $sql = "Select * from recipe";
         $result = $mysqli->query($sql);
-        $lan = $_GET['lan'];
+        $lan = $_GET['lan'] ?? 'ita';
         ?>
         <script type="text/javascript">
             function changeLanguage(lan) {
@@ -37,7 +36,12 @@
     </head>
     <body>
         <?php include "../components/header.php"; ?>
-        <div class="page">
+        <main class="page recipes-page">
+            <header class="section-intro">
+                <p class="section-kicker">Kitchen notes</p>
+                <h1>Recipes</h1>
+                <p>A small, evolving collection of favourites worth making again.</p>
+            </header>
             <div class="grid-recipes">
                 <?php
                     if ($result->num_rows > 0) {
@@ -47,7 +51,7 @@
                             $isEnglish = $lan==="en";
                             $name = $isEnglish ? $row['name_'] : $row['nome'];
                             $descr = $isEnglish ? $row['descr_short'] : $row['descr_breve'];
-                            echo '<div class="boxed grid-item card-recipes">
+                            echo '<article class="boxed grid-item card-recipes">
                                 <div class="boxed bg-secondary title-menu-el-recipes">
                                     ' . $name . '</div>
                                 <div style="width: 100%; height: 100%;">
@@ -64,18 +68,18 @@
                                                 <div class="boxed square-btn " onclick="changeLanguage(`ita`)">ITA</div>
                                             </div>
                                             <a href="/recipes/pages?lan='.$lan.'&id='. $row['id'].'"
-                                                class="boxed square-btn">
-                                                <img src="/media/img/arrow.png" width=50 height=50/>
+                                                class="boxed square-btn recipe-action" aria-label="Open recipe">
+                                                <span aria-hidden="true">→</span>
                                             </a>
                                         </div>
                                     </div>
                                 </div>
-                            </div>';
+                            </article>';
                         }
                     }
                     $mysqli->close(); ?>
             </div>
-        </div>
+        </main>
         <?php include "../components/footer.php"; ?>
     </body>
 </html>

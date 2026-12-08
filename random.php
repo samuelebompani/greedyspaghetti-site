@@ -1,7 +1,9 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 
 <head>
     <?php include "./components/imports.php"; ?>
+    <link rel="stylesheet" href="/css/random.css">
     <script type="text/javascript">
 
         function getRandomArbitrary(min, max) {
@@ -46,15 +48,20 @@
 
 <body>
     <?php include "./components/header.php"; ?>
-    <div class="page">
-        <div class="grid">
+    <main class="page random-page">
+        <header class="section-intro">
+            <p class="section-kicker">Tiny distractions</p>
+            <h1>Random</h1>
+            <p>A few buttons for changing the scenery when you need a short break.</p>
+        </header>
+        <div class="grid random-grid">
             <div class="boxed grid-item">
                 <h2>Random place in Brianza</h2>
                 <div style="width: 100%;">
                     <div style="width: 100%;">
                         <iframe id="brianza-iframe" class="iframe-boxed">
                         </iframe>
-                        <div class="grid-item-btns" style="margin-top: 5px;">
+                        <div class="grid-item-btns">
                             <div class="boxed wide-btn" onClick="newRandomPlace()">
                                 Refresh
                             </div>
@@ -68,7 +75,7 @@
                     <div style="width: 100%;">
                         <iframe id="cats-iframe" class="iframe-boxed">
                         </iframe>
-                        <div class="grid-item-btns" style="margin-top: 5px;">
+                        <div class="grid-item-btns">
                             <div class="boxed wide-btn" onClick="newCat()">
                                 Refresh
                             </div>
@@ -82,7 +89,7 @@
                     <div style="width: 100%;">
                         <div id="color-box" class="iframe-boxed">
                         </div>
-                        <div class="grid-item-btns" style="margin-top: 9px;">
+                        <div class="grid-item-btns">
                             <div class="boxed wide-btn" onClick="newColor()">
                                 Refresh
                             </div>
@@ -96,7 +103,7 @@
                     <div style="width: 100%;">
                         <iframe id="wiki-iframe" class="iframe-boxed">
                         </iframe>
-                        <div class="grid-item-btns" style="margin-top: 5px;">
+                        <div class="grid-item-btns">
                             <div class="boxed wide-btn" onClick="newWiki()">
                                 Refresh
                             </div>
@@ -105,7 +112,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
     <?php include "./components/footer.php"; ?>
 </body>
 

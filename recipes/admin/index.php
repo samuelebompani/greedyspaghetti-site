@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html>
     <head>
@@ -49,7 +50,7 @@
                                 <div style="width: 100%; height: 100%;">
                                     <div class="content-menu-el-recipes">
                                         <div class="img-menu-el-recipes-container boxed"
-                                            style="background-image: url(\'./uploads/'. $row['image_url'] .'\');">
+                                            style="background-image: url(\'uploads/'. $row['image_url'] .'\');">
                                         </div>
                                         <div class="boxed bg-secondary text-menu-el-recipes">
                                             '. $descr .'

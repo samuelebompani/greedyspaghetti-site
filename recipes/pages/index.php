@@ -1,23 +1,22 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
     <head>
-        <link rel="stylesheet" href="../../css/style.css">
-        <link rel="stylesheet" href="../../css/header.css"> 
-        <link rel="stylesheet" href="../../css/footer.css">
+        <?php include "../../components/imports.php"; ?>
         <link rel="stylesheet" href="../../css/recipes.css">
-        <?php include "../../components/imports.php";
+        <?php
         $file = file_get_contents("../utils/credentials.txt");
-        $secrets = explode("\n", $file);
-        $server = $secrets[0];
+        $secrets = array_map('trim', explode("\n", $file));
+        $server = $secrets[0] === 'localhost' ? '127.0.0.1' : $secrets[0];
         $db = $secrets[1];
         $user = $secrets[2];
         $pass = $secrets[3];
         
         //// Create connection
-        $mysqli = new mysqli($server, $user, $pass, $db);
+        $mysqli = @new mysqli($server, $user, $pass, $db);
 
         //// Check connection
         if ($mysqli->connect_errno) {
-            printf("Connect failed: %s\n", $mysqli->connect_error);
+            printf("Recipes are temporarily unavailable because the database connection could not be established.");
             exit();
         }
         
@@ -39,7 +38,7 @@
         </script>
 
         <?php 
-            $lan = $_GET['lan'];
+        $lan = $_GET['lan'] ?? 'ita';
             $isEnglish = $lan==="en";
             $name = $isEnglish ? $row['name_'] : $row['nome'];
             $descr = $isEnglish ? $row['descr_short'] : $row['descr_breve'];
@@ -51,7 +50,7 @@
     </head>
     <body>
         <?php include "../../components/header.php"; ?>
-        <div class="page">
+        <main class="page recipes-page recipe-detail-page">
             <div class="grid-recipes">
                 
                 <div class="boxed grid-item recipe-container">
@@ -84,8 +83,8 @@
 
                             <div class="grid-item-btns">
                                 <a href="/recipes/"
-                                    class="boxed square-btn">
-                                    <img src="/media/img/arrow.png" width=50 height=50 style="rotate: 180deg; z-index:0;"/>
+                                    class="boxed square-btn recipe-action" aria-label="Back to recipes">
+                                    <span aria-hidden="true">←</span>
                                 </a>
                                 <div class="language-btns">
                                     <div class="boxed square-btn " onclick="changeLanguage(`en`)">EN</div>
@@ -96,6 +95,6 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
     </body>
 </html>

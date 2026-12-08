@@ -1,10 +1,15 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
     <head>
         <?php include "./components/imports.php"; ?>
     </head>
     <body>
         <?php include "./components/header.php"; ?>
-        <div class="page" style="display: grid; gap:20px;">
+        <main class="page about-page">
+            <header class="section-intro">
+                <p class="section-kicker">A quick introduction</p>
+                <h1>About</h1>
+            </header>
             <div class="boxed grid-item">
                 <h2>About me</h2>
                 <div>
@@ -25,7 +30,7 @@
                     At first glance, “Greedy Spaghetti” might sound like a playful food reference, but it's actually a metaphor for our approach to tackling complex problems with a hunger for creative solutions. Just as spaghetti can be twisted and turned to form endless shapes, our methodology embraces flexibility and curiosity. We dive into challenges with a mindset of experimentation, seeking to explore every angle and opportunity, much like a plate of spaghetti eagerly awaiting its next bite. In essence, “Greedy Spaghetti” represents our commitment to a dynamic and innovative problem-solving process, where every strand of thought contributes to a flavorful and satisfying outcome.
                 </p>
             </div>     
-        </div>
+        </main>
         <?php include "./components/footer.php"; ?>
     </body>
 </html>

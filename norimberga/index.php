@@ -1,12 +1,10 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 
 <head>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/header.css">
-    <link rel="stylesheet" href="../css/footer.css">
+    <?php include "../components/imports.php"; ?>
     <link rel="stylesheet" href="../css/recipes.css">
     <link rel="stylesheet" href="../css/norimberga.css">
-    <?php include "../components/imports.php"; ?>
     <script type="text/javascript">
 
         function getRandomArbitrary(min, max) {

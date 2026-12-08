@@ -1,13 +1,20 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 
 <head>
     <?php include "./components/imports.php"; ?>
+    <link rel="stylesheet" href="/css/projects.css">
 </head>
 
 <body>
     <?php include "./components/header.php"; ?>
-    <div class="page">
-        <div class="grid">
+    <main class="page projects-page">
+        <header class="section-intro">
+            <p class="section-kicker">Selected experiments</p>
+            <h1>Projects</h1>
+            <p>A growing shelf of apps, games, and side projects made for curiosity’s sake.</p>
+        </header>
+        <div class="grid projects-grid">
             <?php
             // Definizione dei progetti
             $projects = [
@@ -70,9 +77,9 @@
 
             // Rendering dei progetti
             foreach ($projects as $project) {
-                $rotateStyle = !empty($project["download"]) ? 'style="rotate: 90deg;"' : '';
+                $actionArrow = !empty($project["download"]) ? '↓' : '↗';
 
-                echo '<div class="boxed grid-item">
+                echo '<article class="boxed grid-item project-card">
                         <div class="grid-item-content-div">
                             <h2>' . $project["title"] . '</h2>
                             <div class="justify-between w-full grid-item-img-txt">
@@ -83,19 +90,19 @@
                             </div>
                         </div>
                         <div class="grid-item-btns">
-                            <a href="' . $project["link"] . '" class="boxed square-btn" ' .
+                            <a href="' . $project["link"] . '" class="boxed square-btn project-action" aria-label="Open ' . $project["title"] . '" ' .
                                 (!empty($project["download"]) ? 'download' : '') . '>
-                                <img src="/media/img/arrow.png" ' . $rotateStyle . ' width=50 height=50 />
+                                <span aria-hidden="true">' . $actionArrow . '</span>
                             </a>
                             <div class="boxed square-btn useless-btn large-button">
                                 ' . $project["btn"] . '
                             </div>
                         </div>
-                    </div>';
+                    </article>';
             }
             ?>
         </div>
-    </div>
+    </main>
     <?php include "./components/footer.php"; ?>
 </body>
 

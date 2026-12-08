@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 
 <head>
@@ -7,7 +8,12 @@
 
 <body>
     <?php include "./components/header.php"; ?>
-    <div class="page">
+    <main class="page works-page">
+        <header class="section-intro">
+            <p class="section-kicker">Recent client work</p>
+            <h1>Works</h1>
+            <p>A selection of digital experiences built in close collaboration with studios, artists, and teams.</p>
+        </header>
         <div class="w-grid">
             <?php
             // Definizione dei progetti
@@ -69,8 +75,8 @@
                         </div>
                         <div class="w-grid-item-second">
                             <div class="w-grid-item-btns">
-                                <a href="' . $project["link"] . '" class="boxed square-btn" target="_blank">
-                                    <img src="/media/img/arrow.png"  width=50 height=50 />
+                                <a href="' . $project["link"] . '" class="boxed square-btn work-action" target="_blank" aria-label="Open ' . $project["title"] . '">
+                                    <span aria-hidden="true">↗</span>
                                 </a>
                                 <div class="boxed square-btn useless-btn large-button">
                                     ' . $project["btn"] . '
@@ -81,7 +87,7 @@
             }
             ?>
         </div>
-    </div>
+    </main>
     <?php include "./components/footer.php"; ?>
 </body>
 

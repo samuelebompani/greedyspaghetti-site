@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html>
     <head>
@@ -46,6 +47,7 @@
         
         if ($result->num_rows > 0) {
             $row = $result->fetch_assoc();
+            echo var_dump($row);
         }
 
         function sendRequest() {
@@ -98,21 +100,21 @@
                             <label for="name_">Name:</label><br>
                             <input type="text" id="name_" name="name_"><br>
                             <label for="descr_short">Short Description:</label><br>
-                            <textarea type="text" id="descr_short" name="descr_short" cols="30" rows="4"></textarea><br>
+                            <textarea type="text" id="descr_short" name="descr_short" cols="30" rows="4"><?php echo $row['descr_short'];?></textarea><br>
                             <label for="descr_long">Long Description:</label><br>
-                            <textarea type="text" id="descr_long" name="descr_long" cols="30" rows="10"></textarea><br>
+                            <textarea type="text" id="descr_long" name="descr_long" cols="30" rows="10"><?php echo $row['descr_long'];?></textarea><br>
                             <label for="ingredients">Ingredients:</label><br>
-                            <textarea type="text" id="ingredients" name="ingredients" cols="30" rows="6"></textarea><br>
+                            <textarea type="text" id="ingredients" name="ingredients" cols="30" rows="6"><?php echo $row['ingredients'];?></textarea><br>
                         </div>
                         <div>
                             <label for="nome">Nome:</label><br>
                             <input type="text" id="nome" name="nome"><br>
                             <label for="descr_breve">Descrizione breve:</label><br>
-                            <textarea type="text" id="descr_breve" name="descr_breve" cols="30" rows="4"></textarea><br>
+                            <textarea type="text" id="descr_breve" name="descr_breve" cols="30" rows="4"><?php echo $row['descr_breve'];?></textarea><br>
                             <label for="descr_lunga">Descrizione lunga:</label><br>
-                            <textarea type="text" id="descr_lunga" name="descr_lunga" cols="30" rows="10"></textarea><br>
+                            <textarea type="text" id="descr_lunga" name="descr_lunga" cols="30" rows="10"><?php echo $row['descr_lunga'];?></textarea><br>
                             <label for="ingredienti">Ingredienti:</label><br>
-                            <textarea type="text" id="ingredienti" name="ingredienti" cols="30" rows="6"></textarea><br>
+                            <textarea type="text" id="ingredienti" name="ingredienti" cols="30" rows="6"><?php echo $row['ingredienti'];?></textarea><br>
                         </div>
                     </div>
                     <input type="submit" value="Submit" name="submit" class="bg-quaternary">

@@ -1,3 +1,11 @@
+<?php
+    $nextMode = ($mode ?? 'light') === 'dark' ? 'light' : 'dark';
+    $toggleParams = $_GET;
+    $toggleParams['mode'] = $nextMode;
+    $toggleUrl = (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/') . '?' . http_build_query($toggleParams);
+    $toggleLabel = $nextMode === 'dark' ? 'Dark' : 'Light';
+    $toggleIcon = $nextMode === 'dark' ? '☾' : '☀';
+?>
 <script type="text/javascript">
     function openCloseMenu() {
         var x = document.getElementById("burger-menu");
@@ -37,6 +45,7 @@
         <a href="/projects.php" class="boxed">projects</a>
         <a href="/random.php" class="boxed">random</a>
         <a href="/about.php" class="boxed">about</a>
+        <a href="<?php echo htmlspecialchars($toggleUrl); ?>" class="boxed header-mode-toggle" aria-label="Switch to <?php echo strtolower($toggleLabel); ?> mode"><span class="mode-icon" aria-hidden="true"><?php echo $toggleIcon; ?></span><?php echo $toggleLabel; ?></a>
     </div>
     <div class="header-btn boxed" onClick="openCloseMenu()">
         <div id="header-btn-top"></div>
@@ -49,4 +58,5 @@
     <a href="/projects.php" class="boxed">projects</a>
     <a href="/random.php" class="boxed">random</a>
     <a href="/about.php" class="boxed">about</a>
+    <a href="<?php echo htmlspecialchars($toggleUrl); ?>" class="boxed header-mode-toggle" aria-label="Switch to <?php echo strtolower($toggleLabel); ?> mode"><span class="mode-icon" aria-hidden="true"><?php echo $toggleIcon; ?></span><?php echo $toggleLabel; ?></a>
 </div>

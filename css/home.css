@@ -1,18 +1,35 @@
 .big-title {
-    font-size: 200%;
-    font-weight: 600;
-    transition-property: font-size;
-    transition-duration: 2s;
+    font-size: clamp(4.5rem, 12vw, 10rem);
+    font-weight: 700;
+    line-height: .8;
+    letter-spacing: -.1em;
+    margin: 0;
     cursor: default;
-    text-align: center;
+    text-align: left;
 }
 
 .home-page {
-    min-height: 80vh;
-    display: grid;
-    place-content: center;
-    place-items: center;
-    gap: 40px
+    min-height: calc(100vh - 145px);
+    display: flex;
+    align-items: center;
+    padding: 3rem max(1.5rem, calc((100% - 1120px) / 2)) 7rem;
+}
+
+.home-hero { max-width: 780px; }
+.home-eyebrow { font-size: .73rem; font-weight: 700; letter-spacing: .13em; margin: 0 0 1.5rem; text-transform: uppercase; }
+.home-copy { font-size: clamp(1rem, 1.6vw, 1.22rem); line-height: 1.55; margin: 2rem 0 2.25rem; max-width: 490px; opacity: .74; }
+.home-page .grid-item-btns { gap: .65rem; margin: 0; }
+.home-page .large-button { align-items: center; display: inline-flex; gap: .55rem; height: 48px; justify-content: center; padding: 0 1rem; width: 112px !important; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.theme-choice > span { background: currentColor; border-radius: 50%; display: block; height: .55rem; opacity: .72; width: .55rem; }
+.theme-rose { color: #a34567; }
+.theme-blue { color: #2875ae; }
+.theme-green { color: #2c8b58; }
+
+@media (max-width: 480px) {
+    .home-page { align-items: flex-start; padding-top: 4rem; }
+    .big-title { font-size: clamp(4.2rem, 21vw, 6.5rem); }
+    .home-page .grid-item-btns { flex-wrap: wrap; max-width: 250px; }
+    .home-page .large-button { width: 116px !important; }
 }
 
 
@@ -24,4 +41,3 @@
         transform: translateX(-7px);
     }
 }
-

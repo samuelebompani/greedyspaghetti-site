@@ -1,8 +1,6 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
     <head>
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/header.css"> 
-        <link rel="stylesheet" href="../css/footer.css">
         <?php include "../components/imports.php";
         $file = file_get_contents("./utils/credentials.txt");
         $secrets = explode("\n", $file);

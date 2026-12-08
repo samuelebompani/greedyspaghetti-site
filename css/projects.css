@@ -1,0 +1,33 @@
+.projects-grid { column-gap: 1.5rem; row-gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); }
+
+.project-card {
+    height: 420px;
+    padding: 1.5rem;
+    position: relative;
+}
+.project-card .grid-item-content-div { align-content: start; gap: 1.5rem; min-height: 0; }
+.project-card h2 { font-size: clamp(1.45rem, 2.2vw, 1.75rem); min-height: 3.35rem; }
+.project-card .grid-item-img-txt { align-items: start; column-gap: 1.25rem; display: grid; grid-template-columns: 92px 1fr; }
+.project-card .grid-item-img-txt > img { background: var(--secondary); border: 2px solid var(--black); border-radius: 5px 15px 5px 15px; box-shadow: 4px 4px 0 var(--quaternary); height: 92px; padding: .75rem; width: 92px; }
+.project-card .grid-item-img-txt p {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    display: -webkit-box;
+    font-size: .93rem;
+    line-height: 1.6;
+    overflow: hidden;
+    opacity: .76;
+}
+.project-card .grid-item-btns { justify-content: space-between; padding-top: .5rem; width: 100%; }
+.project-card .large-button { background: transparent; border: 0; box-shadow: none; min-width: 76px; padding: 0; }
+.project-card .square-btn:first-child { background-color: var(--quaternary); }
+.project-action,
+.recipe-action { font-size: 1.65rem; font-weight: 400; line-height: 1; }
+
+@media (max-width: 767px) {
+    .projects-page .section-intro { margin-bottom: 1.75rem; }
+    .projects-grid { gap: 1rem; }
+    .project-card { height: auto; min-height: 400px; }
+    .project-card h2 { min-height: 0; }
+    .project-card .grid-item-img-txt p { -webkit-line-clamp: unset; display: block; }
+}

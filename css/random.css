@@ -1,0 +1,32 @@
+.random-grid {
+    gap: 1.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.random-grid .grid-item {
+    min-height: 0;
+    padding: 1.5rem;
+}
+
+.random-grid .grid-item > div,
+.random-grid .grid-item > div > div { width: 100%; }
+
+.random-grid .iframe-boxed {
+    height: clamp(220px, 27vw, 310px);
+    width: 100%;
+}
+
+.random-grid .grid-item-btns {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 1rem !important;
+    padding-top: 0;
+}
+
+.random-grid .wide-btn { min-width: 112px; }
+
+@media (max-width: 767px) {
+    .random-grid { grid-template-columns: 1fr; }
+    .random-grid .grid-item { padding: 1.25rem; }
+    .random-grid .iframe-boxed { height: clamp(210px, 58vw, 300px); }
+}

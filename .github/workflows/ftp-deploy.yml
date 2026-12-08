@@ -13,4 +13,4 @@ jobs:
       with:
         server: ftp.greedyspaghetti.com
         username: greedyspaghetti.com
-        password: ${{ secrets.password }}
+        password: ${{ secrets.PASSWORD }}
